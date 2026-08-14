@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "DailyRecord": {
+      "title": "DailyRecord",
+      "description": "Registros diarios de cobranza y conciliación",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fecha": { "type": "string" },
+        "reciboNo": { "type": "string" },
+        "canal": { "type": "string" },
+        "vendedor": { "type": "string" },
+        "zona": { "type": "string" },
+        "tienda": { "type": "string" },
+        "banco": { "type": "string" },
+        "referencia": { "type": "string" },
+        "montoBs": { "type": "number" },
+        "montoUSD": { "type": "number" },
+        "tasa": { "type": "number" },
+        "tipoImpacto": { "type": "string" },
+        "observacion": { "type": "string" },
+        "analista": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "migratedAt": { "type": "string" },
+        "syncStatus": { "type": "string" }
+      },
+      "required": ["fecha", "montoUSD", "tipoImpacto"]
+    },
+    "ExchangeRate": {
+      "title": "ExchangeRate",
+      "description": "Histórico y valor de tasas de cambio",
+      "type": "object",
+      "properties": {
+        "fecha": { "type": "string" },
+        "rate": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Configuraciones globales, tasas históricas y proyecciones",
+      "type": "object",
+      "properties": {
+        "exchangeRates": { "type": "object" },
+        "weeklyProjections": { "type": "object" },
+        "portfolioMap": { "type": "object" },
+        "routeStatuses": { "type": "object" },
+        "lastUpdated": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/daily_records/{recordId}": {
+      "entity": "DailyRecord"
+    },
+    "/exchange_rates/{rateId}": {
+      "entity": "ExchangeRate"
+    },
+    "/system_config/{configId}": {
+      "entity": "SystemConfig"
+    }
+  }
+}

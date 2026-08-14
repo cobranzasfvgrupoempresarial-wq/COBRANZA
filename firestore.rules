@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Reglas para el registro diario de cobranzas
+    match /daily_records/{recordId} {
+      allow read, write: if true;
+    }
+
+    // Reglas para las tasas de cambio
+    match /exchange_rates/{rateId} {
+      allow read, write: if true;
+    }
+
+    // Reglas para la configuración general del sistema y proyecciones
+    match /system_config/{configId} {
+      allow read, write: if true;
+    }
+
+    // Regla global de respaldo
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

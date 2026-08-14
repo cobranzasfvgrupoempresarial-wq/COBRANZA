@@ -1,0 +1,6 @@
+{
+  "name": "Sistema de Control de Cobranzas y Conciliación Financiera",
+  "description": "Sistema integral de cobranzas, registro diario de cuentas, conciliación bancaria, consolidación semanal por rutas, reporte mensual ejecutivo y análisis de tendencias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
